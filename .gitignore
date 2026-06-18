@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.langgraph_api/
+
+# Runtime data — never commit generated artefacts
+data/db/
+data/outputs/
+data/crops/
+data/temp/
+data/test_mask/
+data/performance_log.csv
+data/generated_mask.png
+data/original_edit.jpeg
+data/temp_*.jpg
+data/temp_*.png
+
+# Secrets
+.env
+weights/

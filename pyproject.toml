@@ -1,0 +1,69 @@
+[project]
+name = "multi_search_agents"
+version = "1.0.0"
+description = "AI-powered interior design generation and furniture sourcing API"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    # ── LangChain / LLM ──────────────────────────────────────────────────────
+    "langchain==1.2.12",
+    "langchain-core>=1.2.21",
+    "langchain-google-genai==4.2.1",
+    "langchain-ollama==1.1.0",
+    # ── API / Web ─────────────────────────────────────────────────────────────
+    "fastapi>=0.115.0",
+    "uvicorn[standard]==0.30.1",
+    "gunicorn>=23.0.0",
+    "python-multipart==0.0.9",
+    "httpx==0.28.1",
+    "orjson==3.11.8",
+    # ── Pydantic / Settings ───────────────────────────────────────────────────
+    "pydantic==2.12.5",
+    "pydantic-settings>=2.13.1",
+    "python-dotenv==1.0.1",
+    # ── Image Processing ──────────────────────────────────────────────────────
+    "Pillow==10.4.0",
+    "numpy>=1.26.0",
+    "opencv-python==4.11.0.86",
+    "ultralytics==8.4.33",
+    "clip @ git+https://github.com/ultralytics/CLIP.git",
+    "diffusers==0.32.2",
+    "transformers==4.49.0",
+    "accelerate==1.4.0",
+    "peft==0.14.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    # ── Search & Scraping ─────────────────────────────────────────────────────
+    "scrapling>=0.4.8",
+    "curl-cffi>=0.15.0",
+    "browserforge>=1.2.4",
+    "playwright>=1.40.0",
+    # ── Image Hosting ─────────────────────────────────────────────────────────
+    "cloudinary>=1.41.0",
+    # ── Observability ─────────────────────────────────────────────────────────
+    "langsmith==0.7.20",
+    "xformers>=0.0.35",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+
+[dependency-groups]
+dev = [
+    "anyio>=4.7.0",
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.24.0",
+    "radon>=6.0.1",
+    "requests>=2.33.0",
+    "ruff>=0.8.0",
+    "streamlit>=1.56.0",
+    "vulture>=2.16",
+]

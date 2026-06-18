@@ -1,0 +1,6 @@
+streamlit
+psutil
+gputil
+pandas
+openpyxl
+torch

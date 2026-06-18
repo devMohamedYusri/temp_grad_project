@@ -1,0 +1,17 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+data/
+tests/
+weights/
+logs/
+.pytest_cache/
+.ruff_cache/
+.env

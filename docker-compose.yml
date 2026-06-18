@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: multi_search_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DEV_BYPASS_LOCALHOST_AUTH=false
+      - OLLAMA_BASE_URL=http://ollama:11434
+    # Map the data volume to persist generated outputs and the database
+    volumes:
+      - data_volume:/app/data
+      - ./lora:/app/lora
+      - ./weights:/app/weights
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_volume:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  data_volume:
+  ollama_volume:
